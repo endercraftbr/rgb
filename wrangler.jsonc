@@ -9,6 +9,6 @@
     "directory": "./dist"
   },
   "observability": { "enabled": true },
-  "routes": [{ "pattern": "rgb.endercraft.com.br", "custom_domain": true }],
+  // Domínio rgb.endercraft.com.br ligado ao worker pelo painel/API do Cloudflare.
   "preview_urls": false
 }
