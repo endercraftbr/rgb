@@ -5,6 +5,7 @@ import Rainbow from 'lucide-icons-qwik/icons/Rainbow';
 import { inlineTranslate } from 'qwik-speak';
 
 export const siteLink = 'https://endercraft.com.br';
+const logoSrc = "/branding/logo.png";
 export const repoLink = 'https://github.com/endercraftbr/rgb';
 
 export default component$(() => {
@@ -15,7 +16,14 @@ export default component$(() => {
   return (
     <nav class="bg-lum-card-bg/70 border-b-lum-border/10 fixed top-0 z-20 flex w-full items-center gap-4 border-b px-4 py-2 backdrop-blur-xl">
       <a href={siteLink} class="flex items-center gap-2 font-bold">
-        EnderCraft
+        <img
+          src={logoSrc}
+          width={36}
+          height={36}
+          alt="EnderCraft"
+          class="h-9 w-9"
+        />
+        <span class="hidden sm:inline">EnderCraft</span>
       </a>
       <div class="flex flex-1 items-center gap-1">
         <Link

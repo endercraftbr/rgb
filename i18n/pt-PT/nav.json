@@ -68,8 +68,8 @@
           "description": "Escreva o seu texto, selecione qualquer parte e dê a essa parte a sua própria cor e formatação. Misture quantos gradientes, cores sólidas e estilos desejar.",
           "title": "RGBirdflop Avançado"
         },
-        "description": "Gerador de texto de gradiente hexadecimal, alimentado pelo Birdflop, um host Minecraft sem fins lucrativos 501(c)(3).",
-        "title": "RGBirdflop"
+        "description": "Gerador de texto de gradiente hexadecimal da EnderCraft.",
+        "title": "RGB EnderCraft"
       },
       "hexGradientPresets": {
         "description": "Aqui pode encontrar e guardar, copiar ou usar diretamente predefinições para uso no RGBirdflop.",

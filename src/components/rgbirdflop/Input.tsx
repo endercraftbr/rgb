@@ -455,7 +455,7 @@ const MCPreviewTabSection = component$(
 const MCPreviewChatSection = component$(
   ({
     readOnly,
-    playerName = 'RGBirdflop',
+    playerName = 'EnderCraft',
     advanced,
   }: {
     readOnly: boolean | undefined;
@@ -609,7 +609,7 @@ const MCPreviewInput = component$(
   ({
     readOnly,
     chatInput,
-    playerName = 'RGBirdflop',
+    playerName = 'EnderCraft',
     advanced,
   }: {
     readOnly: boolean | undefined;

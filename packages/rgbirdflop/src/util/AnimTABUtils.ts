@@ -20,7 +20,7 @@ export function generateAnimTABFrames(
   if (rgbOptions.colors.length < 2) return { OutputArray: [], frames: [] };
 
   const colors = rgbOptions.colors.map(getRGBColorStop);
-  const text = rgbOptions.text ?? 'Birdflop';
+  const text = rgbOptions.text ?? 'EnderCraft';
 
   let loopAmount;
   const length = (text.length * animtabStore.length) / rgbOptions.colorLength;
@@ -103,7 +103,7 @@ function formatFrames(
 ) {
   const { textFrames } = frames;
   const OutputArray = [];
-  const text = rgbOptions.text ?? 'Birdflop';
+  const text = rgbOptions.text ?? 'EnderCraft';
 
   for (let n = 0; n < textFrames.length; n++) {
     const frame = textFrames[n];
@@ -209,7 +209,7 @@ function formatMiniMessageCustomPositions(
   animtabStore: typeof animTABDefaults,
   frameIndex: number
 ) {
-  const text = rgbOptions.text ?? 'Birdflop';
+  const text = rgbOptions.text ?? 'EnderCraft';
   const colors = sortColors(rgbOptions.colors);
   let output = '';
 

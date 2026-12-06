@@ -18,7 +18,7 @@ export const RouterHead = component$(() => {
     <>
       <title>{`${head.title}`}</title>
       <meta content={`${head.title}`} property="og:title" />
-      <meta content="#54a5da" name="theme-color" />
+      <meta content="#7c3aed" name="theme-color" />
       <meta content="website" property="og:type" />
       <meta content="EnderCraft" property="og:site_name" />
       <meta content={canonical} property="og:url" />
@@ -50,7 +50,7 @@ export const RouterHead = component$(() => {
       />
 
       {!pageCanonical && <link rel="canonical" href={canonical} />}
-      <link rel="icon" type="image/png" href="/branding/icon.svg" />
+      <link rel="icon" type="image/png" href="/branding/icon.png" />
       <link rel="apple-touch-icon" href="/branding/apple-icon.png" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 

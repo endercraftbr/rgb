@@ -1,35 +1,17 @@
 {
-  "theme_color": "#0D0D0D",
-  "background_color": "#0D0D0D",
-  "name": "Birdflop",
-  "short_name": "Birdflop",
+  "theme_color": "#0f0a17",
+  "background_color": "#0f0a17",
+  "name": "EnderCraft RGB",
+  "short_name": "EnderCraft RGB",
   "start_url": ".",
   "display": "standalone",
-  "description": "The only 501(c)(3) nonprofit Minecraft server host.",
+  "description": "Gerador de gradiente RGB e TAB animado da EnderCraft.",
   "icons": [
     {
-      "src": "/branding/pwa-icon-192x192.png",
-      "sizes": "192x192",
+      "src": "/branding/logo.png",
+      "sizes": "300x300",
       "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/branding/pwa-icon-256x256.png",
-      "sizes": "256x256",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/branding/pwa-icon-384x384.png",
-      "sizes": "384x384",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/branding/pwa-icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

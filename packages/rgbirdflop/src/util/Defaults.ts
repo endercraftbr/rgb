@@ -81,10 +81,10 @@ export const ANIMATION_STYLES = {
 export const version = 5;
 export const rgbColorDefaults = {
   version,
-  text: 'Birdflop',
+  text: 'EnderCraft',
   colors: [
-    { hex: '#54daf4', pos: 0 },
-    { hex: '#545eb6', pos: 100 },
+    { hex: '#c084fc', pos: 0 },
+    { hex: '#6d28d9', pos: 100 },
   ] as ColorStop[],
   shadowColors: null as null | ColorStop[],
   colorLength: 1,
