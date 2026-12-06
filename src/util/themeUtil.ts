@@ -2,10 +2,10 @@ import { createContextId } from '@qwik.dev/core';
 export type ThemeName = keyof typeof themes | 'auto';
 
 const darkTheme = {
-  '--lum-depth': '0',
-  '--color-bg': 'hsl(270deg, 24%, 6%)',
-  '--color-lum-gradient': 'hsl(270deg, 28%, 4%)',
-  '--color-nav-bg': 'hsl(270deg, 24%, 8% / 80%)',
+  '--lum-depth': '1',
+  '--color-bg': 'hsl(268deg, 28%, 10%)',
+  '--color-lum-gradient': 'hsl(268deg, 30%, 6%)',
+  '--color-nav-bg': 'hsl(268deg, 30%, 14% / 70%)',
   '--color-green': 'var(--color-green-800)',
   '--color-red': 'var(--color-red-800)',
   '--color-orange': 'var(--color-orange-800)',
@@ -17,13 +17,13 @@ const darkTheme = {
   '--color-cyan': 'var(--color-cyan-800)',
   '--color-lime': 'var(--color-lime-800)',
   '--color-teal': 'var(--color-teal-800)',
-  '--color-lum-border': 'hsl(270deg, 30%, 80% / 45%)',
-  '--color-lum-card-bg': 'hsl(270deg, 20%, 10%)',
-  '--color-lum-input-bg': 'hsl(270deg, 18%, 14%)',
-  '--color-lum-input-hover-bg': 'hsl(270deg, 16%, 19%)',
+  '--color-lum-border': 'hsl(268deg, 45%, 88% / 67%)',
+  '--color-lum-card-bg': 'hsl(268deg, 26%, 15%)',
+  '--color-lum-input-bg': 'hsl(268deg, 24%, 20%)',
+  '--color-lum-input-hover-bg': 'hsl(268deg, 22%, 27%)',
   '--color-lum-accent': 'var(--color-violet-500)',
-  '--color-lum-text': 'hsl(270deg, 20%, 94%)',
-  '--color-lum-text-secondary': 'hsl(270deg, 8%, 66%)',
+  '--color-lum-text': 'hsl(268deg, 20%, 95%)',
+  '--color-lum-text-secondary': 'hsl(268deg, 12%, 68%)',
 };
 
 const lightTheme = {
@@ -42,7 +42,7 @@ const lightTheme = {
   '--color-cyan': 'var(--color-cyan-400)',
   '--color-lime': 'var(--color-lime-400)',
   '--color-teal': 'var(--color-teal-400)',
-  '--color-lum-border': 'hsl(270deg, 30%, 85%)',
+  '--color-lum-border': 'var(--color-white)',
   '--color-lum-card-bg': 'hsl(0deg, 0%, 100%)',
   '--color-lum-input-bg': 'hsl(270deg, 30%, 96%)',
   '--color-lum-input-hover-bg': 'hsl(270deg, 30%, 92%)',

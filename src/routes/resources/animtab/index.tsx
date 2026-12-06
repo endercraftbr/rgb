@@ -48,7 +48,7 @@ export const useRGBCookies = routeLoader$(({ cookie, url }) => {
     url.searchParams
   );
   return cookies;
-});
+}, { serializationStrategy: 'always' });
 
 export const useAnimTABCookies = routeLoader$(({ cookie, url }) => {
   const cookies = getCookies<Partial<typeof animTABDefaults>>(
@@ -57,7 +57,7 @@ export const useAnimTABCookies = routeLoader$(({ cookie, url }) => {
     url.searchParams
   );
   return cookies;
-});
+}, { serializationStrategy: 'always' });
 
 export const animtabStoreContext =
   createContextId<typeof animTABDefaults>('animtab-store');

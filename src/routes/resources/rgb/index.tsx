@@ -31,7 +31,7 @@ export const useRGBCookies = routeLoader$(({ cookie, url }) => {
   );
 
   return cookies;
-});
+}, { serializationStrategy: 'always' });
 
 export default component$(() => {
   const t = inlineTranslate();

@@ -72,7 +72,7 @@ export const useSettingsCookies = routeLoader$(({ cookie, url }) => {
       }),
     },
   };
-});
+}, { serializationStrategy: 'always' });
 
 export const birdStoreContext =
   createContextId<FlopbirdStore>('birdstore-context');

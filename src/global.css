@@ -13,7 +13,7 @@
 
 @theme {
   --lum-border-radius: 0.625rem;
-  --color-lum-gradient: hsl(270deg 28% 4%);
+  --color-lum-gradient: hsl(268deg 30% 6%);
   --color-gray-850: color-mix(
     in oklab,
     var(--color-gray-900),
@@ -30,13 +30,13 @@
   --color-cyan: var(--color-cyan-900);
   --color-lime: var(--color-lime-900);
   --color-teal: var(--color-teal-900);
-  --color-lum-border: hsl(270deg 30% 80% / 45%);
-  --color-nav-bg: hsl(270deg 24% 8% / 80%);
-  --color-bg: hsl(270deg 24% 6%);
-  --color-lum-card-bg: hsl(270deg 20% 10%);
+  --color-lum-border: hsl(268deg 45% 88% / 67%);
+  --color-nav-bg: hsl(268deg 30% 14% / 70%);
+  --color-bg: hsl(268deg 28% 10%);
+  --color-lum-card-bg: hsl(268deg 26% 15%);
   --color-lum-accent: var(--color-violet-500);
   --breakpoint-3xl: 125rem;
-  --lum-depth: 0;
+  --lum-depth: 2;
 }
 
 @media (prefers-color-scheme: light) {
@@ -55,7 +55,7 @@
     --color-cyan: var(--color-cyan-400);
     --color-lime: var(--color-lime-400);
     --color-teal: var(--color-teal-400);
-    --color-lum-border: hsl(270deg 30% 85%);
+    --color-lum-border: var(--color-white);
     --color-lum-card-bg: hsl(0deg 0% 100%);
     --color-lum-input-bg: hsl(270deg 30% 96%);
     --color-lum-input-hover-bg: hsl(270deg 30% 92%);

@@ -36,6 +36,7 @@ import Options from '~/components/rgbirdflop/Options';
 import CustomFormat from '~/components/rgbirdflop/CustomFormat';
 import Output from '~/components/Elements/Output';
 import Decode from '~/components/rgbirdflop/Decode';
+import History from '~/components/rgbirdflop/History';
 import Accordion from '~/components/Elements/Accordion';
 
 import { openItemsContext } from '~/routes/layout';
@@ -347,6 +348,7 @@ export default component$(
 
             <div class="mb-4 flex flex-col gap-2" id="column3">
               <Slot name="column3" />
+              <History />
             </div>
           </div>
           <div class="text-lum-text-secondary mt-8 flex flex-col gap-2 text-sm">
