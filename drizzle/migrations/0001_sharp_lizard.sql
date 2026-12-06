@@ -1,1 +1,0 @@
-ALTER TABLE `presets` ADD `colorVector` text;

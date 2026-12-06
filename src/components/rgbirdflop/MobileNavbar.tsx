@@ -1,7 +1,6 @@
 import { component$, Slot, useContext } from '@qwik.dev/core';
 import Clipboard from 'lucide-icons-qwik/icons/Clipboard';
 import Palette from 'lucide-icons-qwik/icons/Palette';
-import Save from 'lucide-icons-qwik/icons/Save';
 import Settings from 'lucide-icons-qwik/icons/Settings';
 import Sparkles from 'lucide-icons-qwik/icons/Sparkles';
 import { inlineTranslate } from 'qwik-speak';
@@ -54,19 +53,6 @@ export default component$(() => {
       >
         <Settings />
         {t('rgb.advancedoptions@@Advanced Options')}
-      </button>
-      <button
-        onClick$={() => {
-          openItems.value = openItems.value.includes('presets')
-            ? openItems.value.filter((item) => item !== 'presets')
-            : ['presets'];
-        }}
-        class={{
-          'lum-grad-bg-blue!': openItems.value.includes('presets'),
-        }}
-      >
-        <Save />
-        {t('rgb.presets.title@@Presets')}
       </button>
       {rgbStore.customFormat && (
         <button

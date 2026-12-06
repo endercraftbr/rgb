@@ -38,7 +38,7 @@ import RGBirdflop, {
 } from '~/components/rgbirdflop/RGBirdflop';
 import { Label, NumberInput, SelectMenu } from '@luminescent/ui-qwik';
 import Accordion from '~/components/Elements/Accordion';
-import { openItemsContext } from '~/routes/layout-markdown';
+import { openItemsContext } from '~/routes/layout';
 import AnimTabPreview from '~/components/rgbirdflop/animtab/AnimTabPreview';
 
 export const useRGBCookies = routeLoader$(({ cookie, url }) => {
@@ -275,6 +275,6 @@ export default component$(() => {
 });
 
 export const head = generateHead({
-  title: 'RGB Birdflop Animated TAB',
+  title: 'Animated TAB EnderCraft',
   description: 'TAB plugin gradient animation creator. ' + defaultDescription,
 });

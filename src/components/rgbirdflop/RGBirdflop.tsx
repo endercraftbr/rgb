@@ -25,29 +25,22 @@ import CaseUpper from 'lucide-icons-qwik/icons/CaseUpper';
 import Settings from 'lucide-icons-qwik/icons/Settings';
 import Sparkles from 'lucide-icons-qwik/icons/Sparkles';
 import Hash from 'lucide-icons-qwik/icons/Hash';
-import TestTube2 from 'lucide-icons-qwik/icons/TestTube2';
 import Palette from 'lucide-icons-qwik/icons/Palette';
 import Rainbow from 'lucide-icons-qwik/icons/Rainbow';
-import AdSlot from '~/components/Elements/AdSlot';
-import FeaturedServerAd, {
-  type FeaturedServer,
-} from '~/components/ServerList/FeaturedServerAd';
 import { obfuscateText } from '~/util/rgb/obfuscator';
 
 import Input from '~/components/rgbirdflop/Input';
 import ColorMap from '~/components/rgbirdflop/ColorMap';
 import ColorList from '~/components/rgbirdflop/ColorList';
 import Options from '~/components/rgbirdflop/Options';
-import Presets from '~/components/rgbirdflop/presets/Presets';
 import CustomFormat from '~/components/rgbirdflop/CustomFormat';
 import Output from '~/components/Elements/Output';
 import Decode from '~/components/rgbirdflop/Decode';
 import Accordion from '~/components/Elements/Accordion';
 
-import { birdStoreContext, openItemsContext } from '~/routes/layout';
+import { openItemsContext } from '~/routes/layout';
 import { Notification, NotificationContext } from '~/util/Notification';
 import MobileNavbar from '~/components/rgbirdflop/MobileNavbar';
-import { donateLink } from '~/components/Elements/Nav';
 import { deepTrack } from '~/util/track';
 import { ButtonContainer, SelectMenu, Toggle } from '@luminescent/ui-qwik';
 import { Link, useLocation } from '@qwik.dev/router';
@@ -63,13 +56,10 @@ export default component$(
     errors,
     output,
     advanced,
-    featuredServer,
   }: {
     errors: string[];
     output: string;
     advanced?: boolean;
-    /** Shown below the tool, in place of the banner ad. */
-    featuredServer?: FeaturedServer | null;
   }) => {
     const t = inlineTranslate();
     const loc = useLocation();
@@ -153,89 +143,8 @@ export default component$(
       tick();
     });
 
-    // Flopbird guide
-    const birdStore = useContext(birdStoreContext);
-    const flopBirdTrack = [
-      {
-        description: "Hi! I'm here to help you create RGB gradients!",
-      },
-      {
-        id: 'input',
-        description: "First, type something into the text box I'm on top of!",
-      },
-      {
-        id: 'colorlistcolorstext',
-        description:
-          'Next, pick some colors from the color list to create your gradient!',
-        openItem: 'colors',
-      },
-      {
-        id: 'output',
-        description: 'Finally, copy the output and use it in Minecraft!',
-        openItem: 'output',
-      },
-      {
-        id: 'format-dropdown',
-        description:
-          "You can change the format of the hex codes if the server you're playing on requires a different format.",
-        openItem: 'options',
-      },
-      {
-        id: 'length',
-        description:
-          'This setting changes how long the gradient scroll effect is, a higher value gives you a smoother, longer animation',
-        openItem: 'colors',
-      },
-      {
-        id: 'type-dropdown',
-        description:
-          'This is the animation type, which changes the style of your gradient animation.',
-        openItem: 'options',
-      },
-      {
-        id: 'colormaptext',
-        description:
-          'The color map shows you how the colors are distributed across your text. You can use this to fine-tune your gradient!',
-      },
-      {
-        id: 'gradientType-dropdown',
-        description:
-          "There are multiple gradient types to choose from, this is useful if the gradient doesn't look vibrant enough :)",
-        openItem: 'options',
-      },
-      {
-        id: 'prefixsuffix',
-        description:
-          'If you are using a command such as /nick, you can add a prefix/suffix to your text here to make it easier to copy and paste! Make sure to include $t where you want your text to go.',
-        openItem: 'options',
-      },
-      {
-        id: 'formatting',
-        description:
-          'You can also add formatting to your text over here, try it out!',
-      },
-      {
-        id: 'findmorepresets',
-        description:
-          'Finally, before I go, you can also check out some preset gradients that other users have made for easy access!',
-        openItem: 'presets',
-      },
-      {
-        description:
-          "I'll be down here letting you know if there's anything new. Happy gradient making!",
-      },
-    ];
-
-    // oxlint-disable-next-line qwik/no-use-visible-task
-    useVisibleTask$(() => {
-      birdStore.track = flopBirdTrack;
-    });
-
     return (
       <section class="3xl:grid 3xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] relative mx-auto flex min-h-svh w-full justify-center gap-8 px-6 pt-20">
-        {/* From 3xl the side ads sit in equal gutters, so the content stays
-            centered whether an ad shows, fails to load, or is hidden. */}
-        <AdSlot position="Left" class="3xl:col-start-1 3xl:justify-end" />
         <div class="3xl:col-start-2 3xl:row-start-1 min-h-15 max-w-6xl min-w-0">
           <div class="flex items-start gap-2">
             <div class="flex flex-1 flex-col gap-1">
@@ -253,14 +162,6 @@ export default component$(
                 <Link href="/resources/animtab">
                   <Rainbow size={18} />
                   {t('nav.resources.animatedTAB.title@@Animated TAB')}
-                </Link>
-              )}
-              {!loc.url.pathname.startsWith('/resources/advancedrgb') && (
-                <Link href="/resources/advancedrgb">
-                  <TestTube2 size={18} />
-                  {t(
-                    'nav.resources.hexGradient.advanced.title@@RGBirdflop Advanced'
-                  )}
                 </Link>
               )}
             </ButtonContainer>
@@ -441,52 +342,29 @@ export default component$(
                   <Decode hidden={!openItems.value.includes('decode')} />
                 </div>
                 <Slot name="column2" />
-                {!featuredServer && (
-                  <AdSlot
-                    position="Horizontal"
-                    class="3xl:hidden flex md:col-span-2"
-                  />
-                )}
               </div>
             </div>
 
             <div class="mb-4 flex flex-col gap-2" id="column3">
-              <Presets hidden={!openItems.value.includes('presets')} />
-
               <Slot name="column3" />
             </div>
           </div>
-          {featuredServer && (
-            <FeaturedServerAd featured={featuredServer} class="mt-8" />
-          )}
-          <div class="text-lum-text-secondary mt-8 flex flex-col gap-2 text-sm sm:flex-row">
-            <p class="sm:border-lum-border/10 sm:border-r">
-              RGBirdflop (RGB Birdflop) is a free and open-source Minecraft RGB
-              gradient creator that generates hex formatted text. RGB Birdflop
-              is a public resource developed by Birdflop, a 501(c)(3) nonprofit
-              providing affordable and accessible hosting and public resources.
-              If you would like to support our mission, please{' '}
-              <a href={donateLink}>click here</a> to make a charitable donation,
-              100% tax-deductible in the US.
-            </p>
+          <div class="text-lum-text-secondary mt-8 flex flex-col gap-2 text-sm">
             <p>
-              Want to automate generating gradients or use this in your own
-              project? We have{' '}
-              <a class="text-link" href="/docs/rgbirdflop/npm_package">
-                an NPM package
+              Gerador de texto com gradiente RGB (hex) para Minecraft e
+              configurador de TAB animado da EnderCraft. Baseado no código
+              aberto do{' '}
+              <a class="text-link" href="https://github.com/birdflop/web">
+                RGBirdflop
               </a>{' '}
-              and{' '}
-              <a class="text-link" href="/docs/rgbirdflop/api">
-                an API
+              (Birdflop, AGPL-3.0). Código desta versão em{' '}
+              <a class="text-link" href="https://github.com/endercraftbr/rgb">
+                endercraftbr/rgb
               </a>
-              !
+              .
             </p>
           </div>
         </div>
-        <AdSlot
-          position="Right"
-          class="3xl:col-start-3 3xl:row-start-1 3xl:justify-start"
-        />
       </section>
     );
   }

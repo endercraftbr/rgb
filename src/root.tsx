@@ -1,4 +1,4 @@
-import { component$, isDev, useServerData } from '@qwik.dev/core';
+import { component$ } from '@qwik.dev/core';
 import {
   DocumentHead,
   DocumentHeadValue,
@@ -11,7 +11,6 @@ import { useQwikSpeak } from 'qwik-speak';
 import './global.css';
 import { config } from '~/speak-config';
 import { translationFn } from '~/speak-functions';
-import { QwikPartytown } from '~/components/Partytown';
 
 export default component$(() => {
   /**
@@ -24,49 +23,11 @@ export default component$(() => {
    * Init Qwik Speak
    */
   useQwikSpeak({ config, translationFn });
-  const serverDataUrl = useServerData<string>('url');
-  const url = new URL(serverDataUrl || 'http://unknown');
-  const isBirdflop =
-    url.hostname === 'birdflop.com' || url.hostname === 'www.birdflop.com';
-
   return (
     <QwikRouterProvider>
       <head>
         <meta charset="utf-8" />
         <link rel="manifest" href="/manifest.webmanifest" />
-        <QwikPartytown forward={['dataLayer.push']} />
-        <script
-          async
-          type="text/partytown"
-          src="https://www.googletagmanager.com/gtag/js?id=AW-11483620641"
-        />
-        {isBirdflop ? (
-          <>
-            <script
-              defer
-              src="https://umami.bwmp.dev/script.js"
-              data-website-id="49e1c025-20df-48d7-9da7-82f1c2ecff88"
-              data-domains="birdflop.com,www.birdflop.com"
-            />
-            <script
-              defer
-              src="https://umami.bwmp.dev/recorder.js"
-              data-website-id="49e1c025-20df-48d7-9da7-82f1c2ecff88"
-            />
-          </>
-        ) : (
-          <script
-            defer
-            src="https://umami.bwmp.dev/script.js"
-            data-website-id="b68075e9-39d9-4401-9d8f-2d3e84d76ca5"
-          />
-        )}
-        {!isDev && (
-          <link
-            rel="manifest"
-            href={`${import.meta.env.BASE_URL}manifest.json`}
-          />
-        )}
         <RouterHead />
       </head>
       <body class="text-lum-text">
@@ -77,12 +38,12 @@ export default component$(() => {
 });
 
 export const defaultDescription =
-  'Nonprofit Minecraft server hosting on Ryzen 9 and NVMe, from $8/mo for 4 GB with a 3-day satisfaction guarantee. Birdflop is a 501(c)(3) that pays excess profit back to clients every quarter.';
+  'Ferramentas gratuitas da EnderCraft para Minecraft: gradiente RGB (hex) e TAB animado.';
 
 export function generateHead({
-  title = 'Birdflop - Server Hosting & Resources',
+  title = 'EnderCraft - RGB e TAB animado',
   description = defaultDescription,
-  image = 'https://birdflop.com/branding/icon.png',
+  image = 'https://rgb.endercraft.com.br/branding/icon.png',
   head = {},
 }: {
   title?: string;
@@ -104,7 +65,7 @@ export function generateHead({
       },
       {
         property: 'og:image',
-        content: image.startsWith('/') ? `https://birdflop.com${image}` : image,
+        content: image.startsWith('/') ? `https://rgb.endercraft.com.br${image}` : image,
       },
       ...(head.meta ?? []),
     ],

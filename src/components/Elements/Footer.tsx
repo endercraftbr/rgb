@@ -1,45 +1,24 @@
 import { component$ } from '@qwik.dev/core';
-import { SocialButtons, csroomLink, nonprofitLink } from './Nav';
-import { inlineTranslate } from 'qwik-speak';
+import { repoLink, siteLink } from './Nav';
 
 export default component$(() => {
-  const t = inlineTranslate();
-
   return (
     <footer class="bg-lum-card-bg border-t-lum-border/10 text-lum-text-secondary relative mt-20 flex w-full items-center justify-center gap-10 border-t p-6 pb-20 text-sm">
-      <p>
-        Birdflop is a registered 501(c)(3){' '}
-        <a href={nonprofitLink} class="text-link">
-          nonprofit organization
+      <p class="text-center">
+        Ferramenta gratuita da{' '}
+        <a href={siteLink} class="text-link">
+          EnderCraft
+        </a>
+        . Fork do{' '}
+        <a href="https://github.com/birdflop/web" class="text-link">
+          RGBirdflop
         </a>{' '}
-        (EIN: 93-2401009). Learn more at{' '}
-        <a href={nonprofitLink} class="text-link">
-          birdflop.org
-        </a>{' '}
-        and{' '}
-        <a href={csroomLink} class="text-link">
-          csroom.org
+        (Birdflop, AGPL-3.0). Código em{' '}
+        <a href={repoLink} class="text-link">
+          endercraftbr/rgb
         </a>
         .
-        <br />
-        By using this site, you agree to our{' '}
-        <a href="/terms" class="text-link">
-          {t('nav.termsofService@@Terms of Service')}
-        </a>{' '}
-        and{' '}
-        <a href="/privacy" class="text-link">
-          {t('nav.privacyPolicy@@Privacy Policy')}
-        </a>
-        .<br />
-        Items marked with an asterisk (*) are a reminder that our{' '}
-        {t('nav.termsofService@@Terms of Service')} apply.
       </p>
-      <div class="flex flex-col items-end">
-        <div class="mb-2 flex gap-1">
-          <SocialButtons />
-        </div>
-        Copyright © {new Date().getFullYear()} Birdflop. All rights reserved.
-      </div>
     </footer>
   );
 });

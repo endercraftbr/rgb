@@ -3,7 +3,6 @@ packages:
 
 allowBuilds:
   '@parcel/watcher': true
-  better-sqlite3: true
   esbuild: true
   sharp: true
   workerd: true
@@ -11,7 +10,6 @@ allowBuilds:
 minimumReleaseAge: 0
 
 onlyBuiltDependencies:
-  - better-sqlite3
   - workerd
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@1.0.0

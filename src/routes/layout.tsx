@@ -1,5 +1,4 @@
 import {
-  $,
   component$,
   createContextId,
   Signal,
@@ -7,23 +6,15 @@ import {
   useContextProvider,
   useSignal,
   useStore,
-  useTask$,
   useVisibleTask$,
 } from '@qwik.dev/core';
 
-import Backgrounds, {
-  lightBackgrounds,
-} from '~/components/Elements/Background';
 import Footer from '~/components/Elements/Footer';
 import Nav from '~/components/Elements/Nav';
 import {
   Link,
-  RequestEventBase,
   routeLoader$,
-  server$,
-  useLocation,
 } from '@qwik.dev/router';
-import Cookie from 'lucide-icons-qwik/icons/Cookie';
 import { inlineTranslate } from 'qwik-speak';
 import { loadOpenItems } from '~/components/Elements/Accordion';
 import {
@@ -35,17 +26,11 @@ import {
 } from '~/util/themeUtil';
 
 import {
-  Notification,
   NotificationContext,
   NotificationType,
 } from '~/util/Notification';
-import { getCookies, setCookies, setUserData } from '~/util/dataUtils';
-import { identifyUmami } from '~/util/umami';
-import birdThreeJS from '~/util/birdThreeJS';
-import { useSession } from '~/routes/plugin@auth';
+import { getCookies } from '~/util/dataUtils';
 import { languages } from '~/speak-config';
-import { Session } from '@auth/qwik';
-import { getRegion } from '~/util/region';
 
 export type Settings = {
   cookies?: boolean;
@@ -66,25 +51,6 @@ export type FlopbirdStore = {
     openItem?: string;
   }[];
 };
-
-export const checkAdmin = function (props: RequestEventBase) {
-  const { env, sharedMap } = props;
-
-  const session = sharedMap.get('session') as Session | undefined;
-  if (!session?.user?.id) return false;
-  const admins =
-    env
-      .get('ADMINS')
-      ?.split(',')
-      .map((id) => id.trim()) || [];
-
-  return admins.includes(session?.user?.id);
-};
-
-export const isAdmin = server$(function () {
-  return checkAdmin(this);
-});
-export const useIsAdmin = routeLoader$((props) => checkAdmin(props));
 
 export const useSettingsCookies = routeLoader$(({ cookie, url }) => {
   const settingsCookies = getCookies<Settings>(
@@ -108,10 +74,6 @@ export const useSettingsCookies = routeLoader$(({ cookie, url }) => {
   };
 });
 
-export const useRegion = routeLoader$((requestEvent) =>
-  getRegion(requestEvent)
-);
-
 export const birdStoreContext =
   createContextId<FlopbirdStore>('birdstore-context');
 export const SettingsContext = createContextId<Settings>('settings-context');
@@ -119,20 +81,6 @@ export const openItemsContext =
   createContextId<Signal<string[]>>('openitems-context');
 export default component$(() => {
   const t = inlineTranslate();
-  const loc = useLocation();
-  const session = useSession();
-
-  /* Umami distinct ID */
-  // oxlint-disable-next-line qwik/no-use-visible-task
-  useVisibleTask$(({ track }) => {
-    track(() => session.value?.user?.id);
-    identifyUmami(session.value?.user?.id);
-  });
-
-  // Select background images
-  const Background = Backgrounds[1];
-  const LightBackground = lightBackgrounds[1];
-
   /* Settings store */
   const { cookies: settingsCookies, theme: serverThemeData } =
     useSettingsCookies().value;
@@ -149,61 +97,9 @@ export default component$(() => {
   const openItems = useSignal([] as string[]);
   useContextProvider(openItemsContext, openItems);
 
-  /* Flopbird */
-  const birdRef = useSignal<HTMLCanvasElement>();
-  const anchorElementRef = useSignal<HTMLDivElement>();
-  const birdStore = useStore<FlopbirdStore>({});
-  useContextProvider(birdStoreContext, birdStore);
-
-  // oxlint-disable-next-line qwik/no-use-visible-task
-  useVisibleTask$(() =>
-    birdThreeJS(birdRef, anchorElementRef, notifications, birdStore)
-  );
-
-  useTask$(({ track }) => {
-    if (!settingsStore.flopbird?.toggle) return;
-    track(() => birdStore.track);
-    if (!birdStore.track || birdStore.track.length === 0) return;
-
-    const notification = new Notification()
-      .setTitle('Flopbird:')
-      .setDescription(birdStore.track[0].description)
-      .setBgColor('lum-grad-bg-cyan/50')
-      .setPersist(true)
-      .toJSON();
-
-    notification.action = {
-      text: 'Click to continue',
-      onClick$: $(() => {
-        if (!birdStore.track || birdStore.track.length === 0) return;
-        let nextStep = birdStore.track.shift();
-        if (!nextStep) return;
-
-        while (nextStep.id && !document.getElementById(nextStep.id)) {
-          nextStep = birdStore.track.shift();
-          if (!nextStep) return;
-        }
-
-        birdStore.track = [...birdStore.track]; // Trigger reactivity
-
-        birdStore.ref = nextStep.id;
-        if (nextStep.openItem && !openItems.value.includes(nextStep.openItem)) {
-          openItems.value = [nextStep.openItem];
-        }
-      }),
-    };
-
-    notifications.push(notification);
-  });
-
   /* Theme store */
   const themeStore = useStore<ThemeContextType>(serverThemeData);
   useContextProvider(ThemeContext, themeStore);
-
-  /* Cookie Consent */
-  // Only shown in regions that need it (EEA, UK, Switzerland, California,
-  // or unknown), using the visitor's country from Cloudflare.
-  const showCookieConsent = useRegion().value.showCookieBanner;
 
   /* Misc */
   // oxlint-disable-next-line qwik/no-use-visible-task
@@ -228,45 +124,8 @@ export default component$(() => {
         dangerouslySetInnerHTML={`:root { ${themeStore.cssString} }`}
       ></style>
       <Nav />
-
-      {settingsStore.flopbird?.toggle && (
-        <canvas
-          ref={birdRef}
-          class="pointer-events-none fixed z-10 overflow-hidden blur-none"
-        />
-      )}
-
-      {(themeStore.isDark === undefined || themeStore.isDark) && (
-        <Background
-          width={1920}
-          height={1080}
-          id="bg"
-          alt="Background"
-          class={{
-            'hidden dark:flex': themeStore.isDark === undefined,
-            'fixed bottom-0 -z-10 h-lvh w-lvw scale-120 overflow-hidden object-cover blur-none': true,
-            'transition-all duration-1000': loc.isNavigating,
-            'bottom-0! scale-150 opacity-5 blur-xl!': loc.url.pathname != '/',
-          }}
-        />
-      )}
-      {(themeStore.isDark === undefined || !themeStore.isDark) && (
-        <LightBackground
-          width={1920}
-          height={1080}
-          id="bg"
-          alt="Background"
-          class={{
-            'flex dark:hidden': themeStore.isDark === undefined,
-            'fixed bottom-0 -z-10 h-lvh w-lvw scale-120 overflow-hidden object-cover blur-none': true,
-            'transition-all duration-1000': loc.isNavigating,
-            'bottom-0! scale-150 opacity-0 blur-xl!': loc.url.pathname != '/',
-          }}
-        />
-      )}
       <Slot />
       <div
-        ref={anchorElementRef}
         // Bottom-right by default; with Flopbird on, birdThreeJS moves this
         // next to the bird's head once the bird has loaded.
         class="fixed right-4 bottom-4 z-50 flex max-w-full flex-col gap-1 md:max-w-2/2 lg:max-w-2/3 xl:max-w-2/4"
@@ -355,51 +214,6 @@ export default component$(() => {
           );
         })}
       </div>
-      {showCookieConsent && settingsStore.cookies === undefined && (
-        <div
-          class="lum-grad-bg-lum-input-bg/60 lum-card sm:rounded-lum animate-in fade-in slide-in-from-bottom-8 sm:slide-in-from-left-8 fixed bottom-4 left-4 min-w-84 gap-0 p-4 text-left backdrop-blur-xl duration-500"
-          style={{
-            '--lum-border-radius': '1rem',
-          }}
-        >
-          <div>
-            <h5 class="section-title">
-              <Cookie size={24} />
-              {t('nav.cookies.title@@Cookies')}
-            </h5>
-            <p>
-              {t(
-                'nav.cookies.description@@We use cookies to automatically save and load your preferences.'
-              )}
-            </p>
-            <Link href="/privacy">
-              {t('nav.privacyPolicy@@Privacy Policy')}
-            </Link>
-          </div>
-          <div class="flex flex-wrap items-center justify-end gap-2">
-            <button
-              class="lum-btn lum-btn-p-1 lum-bg-transparent rounded-lum-2"
-              onClick$={async () => {
-                settingsStore.cookies = false;
-                setCookies('settings', settingsStore);
-                await setUserData({ settings: settingsStore });
-              }}
-            >
-              {t('nav.cookies.optOut@@Reject')}
-            </button>
-            <button
-              class="lum-btn lum-bg-blue hover:lum-bg-blue lum-btn-p-1 rounded-lum-2"
-              onClick$={async () => {
-                settingsStore.cookies = true;
-                setCookies('settings', settingsStore);
-                await setUserData({ settings: settingsStore });
-              }}
-            >
-              {t('nav.cookies.acknowledge@@Accept')}
-            </button>
-          </div>
-        </div>
-      )}
       <Footer />
     </>
   );

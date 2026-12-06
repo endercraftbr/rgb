@@ -6,16 +6,10 @@ import { defineConfig } from "vite-plus";
 import { qwikVite } from "@qwik.dev/core/optimizer";
 import { qwikRouter } from "@qwik.dev/router/vite";
 import { qwikSpeakInline } from "qwik-speak/inline";
-import { partytownVite } from "@qwik.dev/partytown/utils";
 import { join } from "path";
 import tailwindcss from "@tailwindcss/vite";
-import shikiRehype from '@shikijs/rehype';
-import { transformerMetaHighlight, transformerMetaWordHighlight } from '@shikijs/transformers';
-import { transformerColorizedBrackets } from '@shikijs/colorized-brackets';
-import type { ShikiTransformer } from '@shikijs/types';
 import { lint, fmt } from './vite.lint';
 
-import birdflopTheme from './src/theme.json' with { type: 'json' };
 import languages from './src/languages.json' with { type: 'json' };
 import pkg from "./package.json" with { type: 'json' };
 
@@ -46,7 +40,6 @@ const { dependencies = {}, devDependencies = {} } = pkg as unknown as {
 errorOnDuplicatesPkgDeps(devDependencies, dependencies);
 
 const qwikDeps = [
-  '@auth/qwik',
   'qwik-speak',
   'lucide-icons-qwik',
   'simple-icons-qwik',
@@ -80,28 +73,6 @@ export default defineConfig({
   plugins: [
     qwikRouter({
       platform,
-      mdxPlugins: {
-        rehypeSyntaxHighlight: false,
-        remarkGfm: true,
-        rehypeAutolinkHeadings: true,
-      },
-      mdx: {
-        rehypePlugins: [
-          [
-            shikiRehype,
-            {
-              theme: birdflopTheme,
-              transformers: [
-                transformerMetaHighlight(),
-                transformerMetaWordHighlight(),
-                transformerColorizedBrackets(),
-                transformerShowEmptyLines(),
-                transformerMetaShowTitle(),
-              ],
-            },
-          ],
-        ],
-      },
     }),
     qwikVite(),
     tailwindcss(),
@@ -111,7 +82,6 @@ export default defineConfig({
       defaultLang: "en-US",
       assetsPath: "i18n"
     }),
-    partytownVite({ dest: join(__dirname, "dist", "~partytown") }),
   ],
   // This tells Vite which dependencies to pre-build in dev mode.
   optimizeDeps: {
@@ -119,18 +89,6 @@ export default defineConfig({
     // For example ['better-sqlite3'] if you use that in server functions.
     exclude: [],
     include: [
-      'yaml',
-      'gifuct-js',
-      'three/examples/jsm/loaders/OBJLoader.js',
-      'three/examples/jsm/controls/OrbitControls.js',
-      'three/examples/jsm/loaders/GLTFLoader.js',
-      'three',
-      '@auth/drizzle-adapter',
-      'drizzle-orm/sqlite-core',
-      'drizzle-orm/sql/sql',
-      'chart.js',
-      '@qwik.dev/partytown/integration',
-      'drizzle-orm',
     ],
   },
 
@@ -214,40 +172,3 @@ function errorOnDuplicatesPkgDeps(
   }
 }
 
-function transformerShowEmptyLines(): ShikiTransformer {
-  return {
-    line(node) {
-      if (node.children.length === 0) {
-        node.children = [{ type: 'text', value: ' ' }];
-        return node;
-      }
-    },
-  };
-}
-
-function transformerMetaShowTitle(): ShikiTransformer {
-  return {
-    root(node) {
-      const meta = this.options.meta?.__raw;
-      if (!meta) {
-        return;
-      }
-      const titleMatch = meta.match(/title="([^"]*)"/);
-      if (!titleMatch) {
-        return;
-      }
-      const title = titleMatch[1] ?? '';
-      if (title.length > 0) {
-        node.children.unshift({
-          type: 'element',
-          tagName: 'div',
-          properties: {
-            class: 'shiki-title',
-          },
-          children: [{ type: 'text', value: title }],
-        });
-      }
-      meta.replace(titleMatch[0], '');
-    },
-  };
-}

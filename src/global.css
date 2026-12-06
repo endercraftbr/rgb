@@ -4,9 +4,6 @@
 @import 'tw-animate-css';
 @import '@luminescent/ui';
 @import './components/Elements/page.css';
-@import './components/ServerList/serverlist.css';
-@import './components/home/home.css';
-@import './components/plans/plans.css';
 
 .markdown {
   @import '@luminescent/ui/formatting';

@@ -20,7 +20,7 @@ export const RouterHead = component$(() => {
       <meta content={`${head.title}`} property="og:title" />
       <meta content="#54a5da" name="theme-color" />
       <meta content="website" property="og:type" />
-      <meta content="Birdflop" property="og:site_name" />
+      <meta content="EnderCraft" property="og:site_name" />
       <meta content={canonical} property="og:url" />
       <meta content="summary" name="twitter:card" />
 

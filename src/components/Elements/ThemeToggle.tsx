@@ -7,7 +7,7 @@ import Battery from 'lucide-icons-qwik/icons/Battery';
 import Smile from 'lucide-icons-qwik/icons/Smile';
 import { SelectMenu } from '@luminescent/ui-qwik';
 import { SettingsContext } from '~/routes/layout';
-import { setCookies, setUserData } from '~/util/dataUtils';
+import { setCookies } from '~/util/dataUtils';
 
 export interface ThemeToggleProps {
   variant?: 'compact' | 'full' | 'dropdown';
@@ -96,12 +96,11 @@ export const ThemeToggle = component$<ThemeToggleProps>(
       themeOptions.find((option) => option.value === themeStore.currentTheme) ||
       themeOptions[0];
 
-    const handleThemeChange = $(async (newTheme: ThemeName) => {
+    const handleThemeChange = $((newTheme: ThemeName) => {
       // Apply theme changes directly without reload
       if (typeof document !== 'undefined') {
         settingsStore.theme = newTheme;
         setCookies('settings', settingsStore);
-        await setUserData({ settings: settingsStore });
 
         // Apply theme immediately
         const root = document.documentElement;
