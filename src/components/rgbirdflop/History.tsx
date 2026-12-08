@@ -5,7 +5,18 @@ import {
   useSignal,
   useVisibleTask$,
 } from '@qwik.dev/core';
-import { generateOutput, rgbDefaults } from '@birdflop/rgbirdflop';
+import {
+  combinedDefaults,
+  generateOutput,
+  rgbDefaults,
+} from '@birdflop/rgbirdflop';
+import { useLocation } from '@qwik.dev/router';
+import Braces from 'lucide-icons-qwik/icons/Braces';
+import LinkIcon from 'lucide-icons-qwik/icons/Link';
+import Download from 'lucide-icons-qwik/icons/Download';
+import Upload from 'lucide-icons-qwik/icons/Upload';
+import { loadPreset, stripPresetDefaults } from '~/util/rgb/presets';
+import { Notification, NotificationContext } from '~/util/Notification';
 import History from 'lucide-icons-qwik/icons/History';
 import Copy from 'lucide-icons-qwik/icons/Copy';
 import Check from 'lucide-icons-qwik/icons/Check';
@@ -63,6 +74,115 @@ export default component$(() => {
   const rgbStore = useContext(rgbStoreContext);
   const entries = useSignal<HistoryEntry[]>([]);
   const copiedId = useSignal<string>();
+  const notifications = useContext(NotificationContext);
+  const loc = useLocation();
+  const importRef = useSignal<HTMLInputElement>();
+  const fileRef = useSignal<HTMLInputElement>();
+
+  const notify = $((title: string, description: string, ok = true) => {
+    const n = new Notification()
+      .setTitle(title)
+      .setDescription(description)
+      .setBgColor(ok ? 'lum-grad-bg-green/50' : 'lum-grad-bg-red/50');
+    notifications.push(n.toJSON());
+  });
+
+  // Aplica um preset (JSON) na ferramenta; o que não vier no JSON volta ao padrão
+  const applyPresetJSON = $(async (json: string) => {
+    if (!json.trim()) return false;
+    try {
+      const preset = loadPreset(json) as Record<string, unknown>;
+      (Object.keys(rgbStore) as Array<keyof typeof rgbStore>).forEach((key) => {
+        if (rgbStore[key] === undefined) return;
+        if (key === 'text') {
+          (rgbStore as Record<string, unknown>)[key] =
+            preset[key] ?? rgbStore[key];
+          return;
+        }
+        (rgbStore as Record<string, unknown>)[key] =
+          preset[key] ??
+          (combinedDefaults as Record<string, unknown>)[key as string];
+      });
+      return true;
+    } catch (err) {
+      await notify(
+        'Preset inválido',
+        `Erro: ${err instanceof Error ? err.message : String(err)}`,
+        false
+      );
+      return false;
+    }
+  });
+
+  const copyJSON = $(async () => {
+    try {
+      await navigator.clipboard.writeText(
+        JSON.stringify(stripPresetDefaults({ ...rgbStore }))
+      );
+      await notify('Copiado!', 'Preset copiado para a área de transferência.');
+    } catch (err) {
+      await notify('Falha ao copiar', String(err), false);
+    }
+  });
+
+  const getUrl = $(async () => {
+    const url = new URL(`${loc.url.protocol}//${loc.url.host}${loc.url.pathname}`);
+    (
+      Object.entries({ ...rgbStore }) as Array<
+        [keyof typeof combinedDefaults, unknown]
+      >
+    ).forEach(([key, value]) => {
+      const def = combinedDefaults[key];
+      if (typeof value === 'object' && value !== null) {
+        value = JSON.stringify(value);
+        if (value === JSON.stringify(def)) return;
+      }
+      if (value === def) return;
+      url.searchParams.set(key, String(value));
+    });
+    window.history.pushState({}, '', url.href);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      await notify('Link copiado!', 'O link também está na barra de endereço.');
+    } catch {
+      await notify('URL atualizada!', 'Copie o link da barra de endereço.');
+    }
+  });
+
+  const exportHistory = $(() => {
+    const data = JSON.stringify(
+      { app: 'endercraft-rgb', version: 1, history: readHistory() },
+      null,
+      2
+    );
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+    a.download = `historico-rgb-endercraft-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  const importHistory = $(async (file: File) => {
+    try {
+      const parsed = JSON.parse(await file.text()) as
+        | { history?: HistoryEntry[] }
+        | HistoryEntry[];
+      const incoming = (Array.isArray(parsed) ? parsed : parsed.history) ?? [];
+      const valid = incoming.filter(
+        (e) => e && typeof e.id === 'string' && e.store && e.ts
+      );
+      const current = readHistory();
+      const ids = new Set(current.map((e) => e.id));
+      const merged = [...current, ...valid.filter((e) => !ids.has(e.id))]
+        .sort((a, b) => b.ts - a.ts)
+        .slice(0, MAX_ENTRIES);
+      writeHistory(merged);
+      entries.value = merged;
+      await notify('Histórico importado', `${valid.length} item(ns) lido(s) do arquivo.`);
+    } catch (err) {
+      await notify('Arquivo inválido', String(err), false);
+    }
+  });
 
   // oxlint-disable-next-line qwik/no-use-visible-task
   useVisibleTask$(({ track, cleanup }) => {
@@ -153,6 +273,60 @@ export default component$(() => {
             Limpar
           </button>
         )}
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label for="import" class="flex items-center gap-1 text-sm">
+          <Braces size={16} />
+          Importar
+        </label>
+        <input
+          ref={importRef}
+          class="lum-input w-full"
+          id="import"
+          name="import"
+          placeholder="Cole um preset em JSON aqui"
+          onInput$={async (_, el) => {
+            if (await applyPresetJSON(el.value)) {
+              await notify('Importado!', 'Preset aplicado com sucesso.');
+              el.value = '';
+            }
+          }}
+        />
+        <div class="flex gap-1">
+          <button class="lum-btn flex-1 gap-1" onClick$={copyJSON}>
+            <Copy size={16} />
+            Copiar
+          </button>
+          <button class="lum-btn flex-1 gap-1" onClick$={getUrl}>
+            <LinkIcon size={16} />
+            Obter link
+          </button>
+        </div>
+        <div class="flex flex-col gap-1">
+          <button class="lum-btn gap-1" onClick$={exportHistory}>
+            <Download size={16} />
+            Exportar histórico
+          </button>
+          <button
+            class="lum-btn gap-1"
+            onClick$={() => fileRef.value?.click()}
+          >
+            <Upload size={16} />
+            Importar histórico
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            class="hidden"
+            onChange$={async (_, el) => {
+              const f = el.files?.[0];
+              if (f) await importHistory(f);
+              el.value = '';
+            }}
+          />
+        </div>
       </div>
 
       {entries.value.length === 0 ? (
